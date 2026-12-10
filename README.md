@@ -17,8 +17,8 @@ dToF-DMDC is a high-performance framework designed to generate dense metric dept
 ## 🚀 Key Features
 * **Dense Metric Accuracy:** Accurately reconstructs continuous metric depth maps from highly sparse dToF inputs.
 * **Real-Time Inference:** Runs at approximately **32 FPS** on an NVIDIA A100 GPU in half-precision (FP16), featuring a lightweight and optimized architecture.
-* **Strong Zero-Shot Generalization:** Verified across **6 diverse datasets**, seamlessly adapts to unseen environments without requiring domain-specific fine-tuning.
-* **RGB-dToF Fusion:**  Depth-guided dual-branch encoder with masked joint attention, enabling effective and controlled feature exchange between RGB and sparse depth.
+* **Strong Zero-Shot Generalization:** Verified across **6 diverse datasets** and seamlessly adapts to unseen environments without requiring domain-specific fine-tuning.
+* **RGB-dToF Fusion:** Depth-guided dual-branch encoder with masked joint attention, enabling effective and controlled feature exchange between RGB and sparse depth.
 
 
 ## 📦 Installation
@@ -51,11 +51,11 @@ Requires Docker + nvidia-container-toolkit.
 
 ```bash
 docker build -t dtof-dmdc .
-docker run --gpus all -it --name dtof-dmdc -v $(pwd):/code $path_to_dataset:/data dtof-dmdc
+docker run --gpus all -it --name dtof-dmdc -v $(pwd):/code -v $path_to_dataset:/data dtof-dmdc
 ```
 
 ## 🤗 Pretrained Models
-Our pretrained models are available on the huggingface hub:
+Our pretrained models are available on the Hugging Face Hub:
 <table>
   <thead>
     <tr>
@@ -104,7 +104,7 @@ from dtof_dmdc.utils.io import read_image, read_depth
 
 device = torch.device("cuda")
 
-# Load the model from huggingface hub (or a local checkpoint path).
+# Load the model from the Hugging Face Hub (or a local checkpoint path).
 model = MoGeModel.from_pretrained("summerbell/dToF-DMDC").to(device).eval()
 
 # RGB image as tensor (3, H, W) with values normalized to [0, 1]
